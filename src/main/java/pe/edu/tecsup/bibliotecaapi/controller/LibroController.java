@@ -3,6 +3,8 @@ package pe.edu.tecsup.bibliotecaapi.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -28,5 +30,11 @@ public class LibroController {
         URI ubicacion = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}").buildAndExpand(creado.id()).toUri();
         return ResponseEntity.created(ubicacion).body(creado);
+    }
+
+    /** GET /api/libros/{id}: 200 OK con el libro, o 404 si no existe. */
+    @GetMapping("/{id}")
+    public LibroResponse buscar(@PathVariable Long id) {
+        return service.buscar(id);
     }
 }

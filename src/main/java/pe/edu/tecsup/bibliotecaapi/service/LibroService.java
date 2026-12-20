@@ -40,4 +40,16 @@ public class LibroService {
 
         return mapper.toResponse(guardado);
     }
+
+    /**
+     * Busca un libro por su id. Si no existe lanza RecursoNoEncontradoException (404).
+     */
+    public LibroResponse buscar(Long id) {
+        return libroRepository.findById(id)
+                .map(mapper::toResponse)
+                .orElseThrow(() -> {
+                    log.warn("Libro {} no encontrado", id);
+                    return new RecursoNoEncontradoException("Libro " + id + " no encontrado");
+                });
+    }
 }
