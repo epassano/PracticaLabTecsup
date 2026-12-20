@@ -2,6 +2,8 @@ package pe.edu.tecsup.bibliotecaapi.service;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pe.edu.tecsup.bibliotecaapi.dto.LibroRequest;
@@ -51,5 +53,19 @@ public class LibroService {
                     log.warn("Libro {} no encontrado", id);
                     return new RecursoNoEncontradoException("Libro " + id + " no encontrado");
                 });
+    }
+
+    /**
+     * Lista los libros paginados y ordenados. Si se envía titulo, filtra los que lo contienen
+     * (sin distinguir mayúsculas de minúsculas).
+     */
+    public Page<LibroResponse> listar(String titulo, Pageable pageable) {
+        log.debug("Listando libros: titulo={}, pagina={}", titulo, pageable.getPageNumber());
+
+        Page<Libro> pagina = (titulo != null && !titulo.isBlank())
+                ? libroRepository.findByTituloContainingIgnoreCase(titulo, pageable)
+                : libroRepository.findAll(pageable);
+
+        return pagina.map(mapper::toResponse);
     }
 }
