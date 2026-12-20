@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: biblioteca-api
+  datasource:
+    url: jdbc:mysql://localhost:3306/biblioteca
+    username: tienda
+    password: tienda123
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    open-in-view: false
+  data:
+    web:
+      pageable:
+        serialization-mode: via_dto
